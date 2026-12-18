@@ -17,6 +17,7 @@
         .screen {
             width: 100%;
             height: 100vh;
+            height: 100dvh;
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -25,7 +26,14 @@
             top: 0;
             left: 0;
             transition: opacity 0.5s ease-in-out, visibility 0.5s;
-            padding: 1rem;
+            padding: 0.75rem 1rem;
+            box-sizing: border-box;
+        }
+        #start-screen {
+            justify-content: flex-start;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            touch-action: pan-y;
         }
         .hidden {
             opacity: 0;
@@ -39,7 +47,7 @@
             flex-shrink: 1;
         }
         .btn {
-            padding: 0.75rem 2rem;
+            padding: 0.65rem 1.4rem;
             background-color: #4f46e5;
             color: #ffffff;
             font-weight: 700;
@@ -52,8 +60,8 @@
         .btn:active:not(:disabled) { transform: scale(0.95); }
         .btn:disabled { background-color: #6b7280; cursor: not-allowed; transform: none; }
         .btn-secondary {
-            padding: 0.5rem 1.5rem;
-            margin-top: 1rem;
+            padding: 0.5rem 1.25rem;
+            margin-top: 0.65rem;
             background-color: transparent;
             border: 2px solid #818cf8;
             color: #a5b4fc;
@@ -78,7 +86,7 @@
         .selector-container {
             width: 100%;
             max-width: 28rem;
-            margin-top: 1.5rem;
+            margin-top: 0.6rem;
             text-align: center;
         }
         .custom-select {
@@ -100,32 +108,38 @@
 
     <!-- Schermata iniziale -->
     <div id="start-screen" class="screen bg-black/50 backdrop-blur-sm z-30">
-        <h1 class="text-5xl md:text-6xl font-bold mb-4 text-glow text-center">Rhythm Cube</h1>
-        <p class="text-lg md:text-xl mb-6 text-gray-300 text-center">Scegli una canzone o carica il tuo MP3!</p>
+        <div class="my-auto w-full max-w-sm py-2 flex flex-col items-center">
+            <h1 class="text-3xl sm:text-5xl font-bold mb-1 sm:mb-3 text-glow text-center">Rhythm Cube</h1>
+            <p class="text-sm sm:text-lg mb-3 sm:mb-5 text-gray-300 text-center">Scegli una canzone o carica il tuo MP3!</p>
 
-        <div class="w-full max-w-sm space-y-4 flex flex-col items-center">
-             <div class="selector-container">
-                <label for="song-select" class="text-center text-gray-300 mb-2 block">Oppure scegli una canzone:</label>
-                <select id="song-select" class="custom-select">
-                    <option value="" disabled selected>Seleziona un brano...</option>
+            <div class="w-full space-y-2.5 sm:space-y-3.5 flex flex-col items-center">
+                 <div class="selector-container">
+                    <label for="song-select" class="text-xs sm:text-sm text-center text-gray-300 mb-1 block">Scegli una canzone:</label>
+                    <select id="song-select" class="custom-select text-sm">
+                        <option value="" disabled selected>Seleziona un brano...</option>
+                    </select>
+                 </div>
+
+                 <p class="text-xs text-gray-400">--- o ---</p>
+
+                 <label id="upload-label" for="mp3-upload" class="btn cursor-pointer w-full text-center text-sm sm:text-base">Carica il tuo MP3</label>
+                 <input type="file" id="mp3-upload" class="hidden" accept="audio/mpeg">
+                 <span id="loading-status" class="text-xs sm:text-sm text-gray-300 min-h-[1.25rem] text-center"></span>
+                 <button id="start-button" class="btn text-lg sm:text-xl w-full" disabled>Scegli una canzone</button>
+            </div>
+
+            <div class="selector-container">
+                <label for="background-select" class="text-xs sm:text-sm text-center text-gray-300 mb-1 block">Scegli Sfondo</label>
+                <select id="background-select" class="custom-select text-sm">
                 </select>
-             </div>
+            </div>
 
-             <p class="text-gray-400">--- o ---</p>
+            <button id="default-music-button" class="btn-secondary text-sm sm:text-base w-full">Gioca con musica di default</button>
 
-             <label id="upload-label" for="mp3-upload" class="btn cursor-pointer w-full text-center">Carica il tuo MP3</label>
-             <input type="file" id="mp3-upload" class="hidden" accept="audio/mpeg">
-             <span id="loading-status" class="text-gray-400 h-6 text-center"></span>
-             <button id="start-button" class="btn text-2xl w-full" disabled>Scegli una canzone</button>
+            <div class="mt-4 text-center">
+                <button type="button" id="openPrivacyBtn" class="text-xs text-gray-300 underline hover:text-white bg-black/40 px-3 py-1 rounded-full">Privacy &amp; Note Legali</button>
+            </div>
         </div>
-
-        <div class="selector-container">
-            <label for="background-select" class="text-center text-gray-300 mb-2 block">Scegli Sfondo</label>
-            <select id="background-select" class="custom-select">
-            </select>
-        </div>
-
-        <button id="default-music-button" class="btn-secondary">Gioca con musica di default</button>
     </div>
 
     <!-- Schermata di gioco -->
@@ -172,9 +186,6 @@
         <button id="restart-button" class="btn text-xl">Torna al Menu</button>
     </div>
 
-    <div class="fixed bottom-2 left-0 right-0 text-center pointer-events-none z-30">
-        <button type="button" id="openPrivacyBtn" class="pointer-events-auto text-xs text-gray-300 underline hover:text-white bg-black/50 px-3 py-1 rounded-full">Privacy &amp; Note Legali</button>
-    </div>
     <div id="privacyModal" class="hidden fixed inset-0 bg-black/75 backdrop-blur-sm z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="privacyModalTitle">
         <div class="bg-slate-900 text-slate-100 border border-slate-700 rounded-2xl max-w-md w-full max-h-[85vh] flex flex-col p-5 shadow-2xl">
             <div class="flex justify-between items-center border-b border-slate-700 pb-2 mb-3">
