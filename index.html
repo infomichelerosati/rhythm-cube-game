@@ -4,11 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rhythm Cube Game - VU Meter Edition</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.7.77/Tone.js"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./vendor/tailwind.css">
+    <script src="./vendor/Tone.js"></script>
+    <link rel="stylesheet" href="./fonts/poppins.css">
     <style>
         body {
             font-family: 'Poppins', sans-serif;
@@ -615,6 +613,29 @@
         canvas.addEventListener('contextmenu', (e) => e.preventDefault());
 
         function init() {
+            const addr = ['info.michele.rosati', 'gmail.com'].join('@');
+            const emailEl = document.getElementById('privacyEmailLink');
+            if (emailEl) {
+                emailEl.href = 'mailto:' + addr;
+                emailEl.textContent = addr;
+            }
+            const privacyModal = document.getElementById('privacyModal');
+            const openPrivacy = () => privacyModal.classList.remove('hidden');
+            const closePrivacy = () => privacyModal.classList.add('hidden');
+            document.getElementById('openPrivacyBtn').addEventListener('click', openPrivacy);
+            document.getElementById('closePrivacyBtn').addEventListener('click', closePrivacy);
+            document.getElementById('closePrivacyIconBtn').addEventListener('click', closePrivacy);
+            privacyModal.addEventListener('click', (e) => { if (e.target === privacyModal) closePrivacy(); });
+            document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !privacyModal.classList.contains('hidden')) closePrivacy(); });
+            document.getElementById('resetLocalBtn').addEventListener('click', () => {
+                localStorage.removeItem('rhythmCubeHighScore');
+                localStorage.removeItem('rhythmCubeBackground');
+                highScore = 0;
+                highScoreEl.textContent = 0;
+                currentHighScoreEl.textContent = 0;
+                alert('Dati locali azzerati!');
+            });
+
             highScoreEl.textContent = highScore;
             currentHighScoreEl.textContent = highScore;
             startScreen.classList.remove('hidden');
@@ -624,5 +645,27 @@
         }
         init();
     </script>
+    <div class="fixed bottom-2 left-0 right-0 text-center pointer-events-none z-30">
+        <button type="button" id="openPrivacyBtn" class="pointer-events-auto text-xs text-gray-300 underline hover:text-white bg-black/50 px-3 py-1 rounded-full">Privacy &amp; Note Legali</button>
+    </div>
+    <div id="privacyModal" class="hidden fixed inset-0 bg-black/75 backdrop-blur-sm z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="privacyModalTitle">
+        <div class="bg-slate-900 text-slate-100 border border-slate-700 rounded-2xl max-w-md w-full max-h-[85vh] flex flex-col p-5 shadow-2xl">
+            <div class="flex justify-between items-center border-b border-slate-700 pb-2 mb-3">
+                <h2 id="privacyModalTitle" class="text-base font-bold">Privacy &amp; Note Legali</h2>
+                <button type="button" id="closePrivacyIconBtn" class="text-slate-400 hover:text-white text-xl px-1" aria-label="Chiudi">✕</button>
+            </div>
+            <div class="text-xs text-slate-300 space-y-2.5 overflow-y-auto pr-1 leading-relaxed">
+                <p><strong>1. Titolare del Trattamento (Art. 13 GDPR):</strong> <em>Rhythm Cube Game</em> è un gioco web <strong>100% gratuito, senza pubblicità e senza fini di lucro</strong>, realizzato da <strong>Michele Rosati</strong>. Contatto: <a id="privacyEmailLink" href="#" class="text-sky-400 underline font-medium">caricamento...</a>.</p>
+                <p><strong>2. Nessuna Raccolta di Dati Personali:</strong> Il gioco gira interamente nel browser sul tuo dispositivo. Non richiede account, non utilizza cookie di profilazione, analytics né font o CDN esterni (Poppins, Tone.js e CSS sono ospitati localmente). Eventuali file MP3 scelti dall'utente restano elaborati solo localmente nel browser.</p>
+                <p><strong>3. Archiviazione Locale sul Tuo Dispositivo:</strong> Il record (<code>rhythmCubeHighScore</code>) e il tema scelto (<code>rhythmCubeBackground</code>) restano salvati esclusivamente nel <code>localStorage</code> del tuo dispositivo.</p>
+                <p><strong>4. Hosting Statico:</strong> I file statici sono serviti tramite <strong>GitHub Pages</strong> (GitHub/Microsoft).</p>
+                <p><strong>5. Diritti e Note Legali (Artt. 15–22 GDPR):</strong> Puoi azzerare i dati locali con il pulsante qui sotto o proporre reclamo al <a href="https://www.garanteprivacy.it" target="_blank" rel="noopener noreferrer" class="text-sky-400 underline">Garante Privacy</a>. Gioco fornito così com'è (<em>as-is</em>).</p>
+            </div>
+            <div class="flex gap-2 mt-4 pt-3 border-t border-slate-700">
+                <button type="button" id="resetLocalBtn" class="flex-1 bg-red-900/40 text-red-200 border border-red-700/60 font-bold py-2.5 rounded-xl hover:bg-red-900/60 text-xs">🗑️ Azzera dati locali</button>
+                <button type="button" id="closePrivacyBtn" class="px-5 bg-slate-100 text-slate-900 font-bold py-2.5 rounded-xl hover:bg-white text-xs">Chiudi</button>
+            </div>
+        </div>
+    </div>
 </body>
 </html>
