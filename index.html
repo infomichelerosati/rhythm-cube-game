@@ -600,16 +600,20 @@
 
             for (let i = floatingTexts.length - 1; i >= 0; i--) {
                 const ft = floatingTexts[i];
-                ft.y -= 1.1;
-                ft.alpha -= 0.03;
+                ft.y -= 1.4;
+                ft.alpha -= 0.025;
+                const clampedX = Math.max(80, Math.min(canvas.width - 80, ft.x));
                 ctx.save();
                 ctx.globalAlpha = Math.max(0, ft.alpha);
-                ctx.font = 'bold 16px Poppins, sans-serif';
+                ctx.font = 'bold 32px Poppins, sans-serif';
                 ctx.textAlign = 'center';
+                ctx.lineWidth = 4;
+                ctx.strokeStyle = 'rgba(0, 0, 0, 0.75)';
+                ctx.strokeText(ft.text, clampedX, ft.y);
                 ctx.fillStyle = ft.color;
                 ctx.shadowColor = ft.color;
-                ctx.shadowBlur = 8;
-                ctx.fillText(ft.text, ft.x, ft.y);
+                ctx.shadowBlur = 14;
+                ctx.fillText(ft.text, clampedX, ft.y);
                 ctx.restore();
                 if (ft.alpha <= 0) floatingTexts.splice(i, 1);
             }
